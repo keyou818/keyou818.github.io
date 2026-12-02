@@ -14,7 +14,7 @@ tags: ["Deepseek", "Python", "Github"]
 
 这是一个极简、轻量级的企业/校园内网 IP 与 VLAN 管理工具。基于 Python (Flask) 和 SQLite 开发，无需安装复杂的数据库，开箱即用，非常适用于网络管理员、实验室管理员进行 IP 地址的登记、防冲突校验和余量统计。
 
-![图片说明](/images/IP2612.png)
+![图片说明](D:\blogsource\myblog\public\images\IP2612.png)
 
 **核心功能**
 
