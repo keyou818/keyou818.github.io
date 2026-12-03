@@ -67,16 +67,6 @@ git branch -M main
 git push -u origin main
 ```
 
-### 💡 进阶建议：如何分享您的独立软件？
-虽然不把 exe 传到 GitHub 代码仓库里，但如果您想让别人直接下载您的打包软件，可以使用 GitHub 的 **Releases（发行版）** 功能：
-
-1. 在您刚建好的 GitHub 仓库主页，看右侧边栏，点击 **Releases** -> **Create a new release**。
-2. 随便填个 Tag（比如 `v1.0`），填写一下版本标题。
-3. 在底部的 **Attach binaries by dropping them here** 区域，把您打包好的 `exe` 文件直接拖拽进去。
-4. 点击 **Publish release**。
-
-这样，别人进入您的 GitHub 项目时，就能在右侧看到 Releases 区域，直接下载到您打包好的独立程序，而您的代码仓库依然干净清爽。
-
 ---
 
 ## 版本管理
@@ -105,6 +95,8 @@ git push -u origin main
     *   这里的 `feat:` 前缀表示这是一个新功能（New Feature），对应语义化版本中的 **MINOR** 级别更新。
 3.  **提交并推送**：点击 **Commit and Push...** 按钮，将这次提交同时保存到本地仓库并推送到 GitHub。
 
+文件颜色可辅助判断状态：**红色**为未跟踪，**绿色**为已暂存，**蓝色**为已修改未暂存。
+
 #### 🏷️ 第二步：在 PyCharm 中打上“v2.0.0”标签
 
 标签（Tag）是给提交历史中的一个特定节点打的“里程碑”标记，非常适合用来标识版本。
@@ -119,19 +111,17 @@ git push -u origin main
 
 #### 🚀 第三步：在 GitHub 上创建 Release
 
-标签推送到 GitHub 后，就可以基于它来创建一个正式的 **Release** 页面，这对使用者来说非常友好。
+标签推送到 GitHub 后，就可以基于它来创建一个正式的 **Release** 页面，这对使用者来说非常友好，别人可以直接下载您的打包软件。
 
 1.  进入你 GitHub 上的仓库主页。
 2.  点击右侧的 **Releases**，然后点击 **Draft a new release** 按钮。
 3.  在 **Choose a tag** 下拉菜单中，选择你刚刚推送的 `v2.0.0` 标签。
 4.  填写 **Release title**（例如：`v2.0.0 - 支持CSV和ZIP导出`），并在 **Describe this release** 框中详细描述这个版本的新增功能。
-5.  点击 **Publish release** 即可完成发布。
+5.  在底部的 **Attach binaries by dropping them here** 区域，把您打包好的 `exe` 文件直接拖拽进去。
+6. 点击 **Publish release** 即可完成发布。
+这样，别人进入您的 GitHub 项目时，就能在右侧看到 Releases 区域，直接下载到您打包好的独立程序，而您的代码仓库依然干净清爽。
 
 通过以上步骤，你的“第二版”就不仅在代码上完成了功能，也在版本控制系统中有了清晰的记录和发布标识。
-
-按 `Ctrl + K` 打开 Commit 窗口，勾选要提交的文件，填写提交信息，点击 **Commit** 保存到本地。想一步到位就选 **Commit and Push**，直接同步到 GitHub。
-
-文件颜色可辅助判断状态：红色为未跟踪，绿色为已暂存，蓝色为已修改未暂存。
 
 ### 三、分支管理（可选，更规范）
 
@@ -146,6 +136,42 @@ git push -u origin main
 - **未提交的修改**：右键文件 → `Git → Rollback`，丢弃本地改动（慎用）。
 - **已提交的版本**：Log 中右键提交 → `Revert Commit` 生成新提交抵消旧提交（相对安全）；`Reset Current Branch to Here` 可回退指针，Hard 模式会丢弃后续代码，需谨慎。
 - **本地快照**：右键文件/文件夹 → `Local History → Show History`，可找回未提交的改动，适合误删补救。
+
+## 如何打包软件
+Python 写的程序，可以通过**打包工具（PyInstaller）**把 `.py` 脚本连同 Python 环境、Flask 框架一起打包成一个独立的 `.exe` 可执行文件。
+
+打包好之后，发给任何人（哪怕他电脑上没装 Python），双击就能运行。
+
+下面是完整的打包步骤：
+
+### 第一阶段：安装打包工具
+在PyCharm中
+1. 看软件最下方，找到 **Terminal（终端）** 标签并点击。
+2. 在终端里输入以下命令并回车，安装 `pyinstaller` 工具：
+   ```bash
+   pip install pyinstaller
+   ```
+3. 等待安装完成。
+
+### 第二阶段：执行打包命令
+在刚才的 Terminal（终端）里，输入以下命令并回车：
+
+```bash
+pyinstaller -F -n "校园IP管理系统" app.py
+```
+这样打出来的就是 `校园IP管理系统.exe`。
+
+**参数解释：**
+*   `-F`：代表打包成一个独立的 `.exe` 文件（而不是一堆散装文件）。
+*   `app.py`：您的主程序文件。
+
+按下回车后，终端会疯狂滚动很多英文字母。等到最后出现 `Building EXE from EXE-00.toc completed successfully.` 就代表打包成功了。
+
+### 第三阶段：找到并运行您的软件
+1. 打包成功后，看 PyCharm 左侧的项目目录，会多出几个文件夹（`build`、`dist`、还有一个 `app.spec` 文件）。
+2. 打开 **`dist`** 文件夹，里面那个 **`校园IP管理系统.exe`** 就是您的独立软件！
+3. 双击 `校园IP管理系统.exe`，它会弹出一个黑色窗口，同时 1.5 秒后您的浏览器会自动打开系统页面。
+4. **注意**：第一次运行 exe 时，它会在 exe 所在的当前目录下生成一个 `ip_manager.db` 数据库文件。**以后您的数据都在这里**。如果您把 `app.exe` 拷贝到 U 盘里，记得把 `ip_manager.db` 一起拷走。
 
 ### 完整节奏
 
